@@ -1000,7 +1000,7 @@ public class OctoQuadFWv3 extends I2cDeviceSynchDevice<I2cDeviceSynchSimple>
     {
         public LocalizerStatus localizerStatus;
         public boolean crcOk;
-        public float heading_rad;
+        public float  heading_rad;
         public short posX_mm;
         public short posY_mm;
         public short velX_mmS;
