@@ -17,6 +17,7 @@ public class OctomomInitialization {
         oq.setLocalizerImuHeadingScalar(1.0087F);
         oq.setLocalizerTcpOffsetMM_X(166.6215F);
         oq.setLocalizerTcpOffsetMM_Y(100.1163F);
+
         oq.resetLocalizerAndCalibrateIMU();
     }
 }
