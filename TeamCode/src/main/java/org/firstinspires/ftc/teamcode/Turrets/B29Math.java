@@ -13,7 +13,6 @@ import static java.lang.Math.toRadians;
 import org.firstinspires.ftc.teamcode.Octomom.OctoQuadFWv3;
 
 public class B29Math {
-    public static double distane;
     public static double AimerMath(OctoQuadFWv3.LocalizerDataBlock localizer){
         float robotx = localizer.posX_mm;
         float roboty = localizer.posY_mm;
@@ -30,7 +29,6 @@ public class B29Math {
         float xdelta = targetx - robotx;
         float ydelta = targety - roboty;
         double distance = sqrt(xdelta*xdelta+ydelta*ydelta);
-        distane = distance;
         double ballvel = distance * 1;
         double time = distance/ballvel;
         double rawangle = atan2(ydelta,xdelta);//  rawangle = atan2(ydelta + robotvy * time,xdelta + robotvx * time);
