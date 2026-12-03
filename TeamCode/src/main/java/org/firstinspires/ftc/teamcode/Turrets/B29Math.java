@@ -10,11 +10,13 @@ import static java.lang.Math.min;
 import static java.lang.Math.sqrt;
 import static java.lang.Math.toRadians;
 
+import com.qualcomm.hardware.digitalchickenlabs.OctoQuad;
+
 import org.firstinspires.ftc.teamcode.Octomom.OctoQuadFWv3;
 
 public class B29Math {
     public static double distane;
-    public static double AimerMath(OctoQuadFWv3.LocalizerDataBlock localizer){
+    public static double AimerMath(OctoQuad.LocalizerDataBlock localizer){
         float robotx = localizer.posX_mm;
         float roboty = localizer.posY_mm;
         float robotangleR = localizer.heading_rad;

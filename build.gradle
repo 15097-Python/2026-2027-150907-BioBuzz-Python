@@ -4,13 +4,6 @@
  * It is extraordinarily rare that you will ever need to edit this file.
  */
 
-buildscript {
-    repositories {
-        mavenCentral()
-        google()
-    }
-}
-
 plugins {
     // Note for FTC Teams: Do not modify this yourself.
     id 'com.android.application' version '8.13.2' apply false
