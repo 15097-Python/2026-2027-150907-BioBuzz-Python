@@ -8,6 +8,7 @@ import static org.firstinspires.ftc.teamcode.Octomom.OctomomInitialization.Octom
 import static org.firstinspires.ftc.teamcode.Turrets.B29Math.AimerMath;
 import static org.firstinspires.ftc.teamcode.Turrets.B29Math.distane;
 
+import com.qualcomm.hardware.digitalchickenlabs.OctoQuad;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
@@ -39,9 +40,9 @@ public class TeleOp extends LinearOpMode {
   @Override
   public void runOpMode(){
     //setting motors up
-    OctoQuadFWv3 oq =  hardwareMap.get(OctoQuadFWv3.class, "OctoQuadFWv3");
-    OctoQuadFWv3.LocalizerDataBlock localizer;
-    localizer = new OctoQuadFWv3.LocalizerDataBlock();
+    OctoQuad oq =  hardwareMap.get(OctoQuad.class, "OctoQuadFWv3");
+    OctoQuad.LocalizerDataBlock localizer;
+    localizer = new OctoQuad.LocalizerDataBlock();
     DcMotorEx Launcher = hardwareMap.get(DcMotorEx.class, "Launcher");
     Launcher.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER,new PIDFCoefficients(4,0,0,12.5 ));
     DcMotor intake = hardwareMap.get(DcMotor.class, "intake");

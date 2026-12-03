@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.Auto;
 
 import static org.firstinspires.ftc.teamcode.Octomom.OctomomInitialization.OctomomInitializations;
 
+import com.qualcomm.hardware.digitalchickenlabs.OctoQuad;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
@@ -28,9 +29,9 @@ public class PushAuto extends LinearOpMode {
         FL.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         FR.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         FL.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-        OctoQuadFWv3 oq =  hardwareMap.get(OctoQuadFWv3.class, "OctoQuadFWv3");
-        OctoQuadFWv3.LocalizerDataBlock localizer;
-        localizer = new OctoQuadFWv3.LocalizerDataBlock();
+        OctoQuad oq =  hardwareMap.get(OctoQuad.class, "OctoQuadFWv3");
+        OctoQuad.LocalizerDataBlock localizer;
+        localizer = new OctoQuad.LocalizerDataBlock();
         OctomomInitializations(oq);
         waitForStart();
         while(opModeIsActive()){
