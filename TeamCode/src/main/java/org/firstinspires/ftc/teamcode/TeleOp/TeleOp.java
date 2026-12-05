@@ -44,7 +44,7 @@ public class TeleOp extends LinearOpMode {
     OctoQuad.LocalizerDataBlock localizer;
     localizer = new OctoQuad.LocalizerDataBlock();
     DcMotorEx Launcher = hardwareMap.get(DcMotorEx.class, "Launcher");
-    Launcher.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER,new PIDFCoefficients(4,0,0,12.5 ));
+    Launcher.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER,new PIDFCoefficients(100,0,0,13 ));
     DcMotor intake = hardwareMap.get(DcMotor.class, "intake");
     Servo PollenGate = hardwareMap.get(Servo.class, "S1");
     Servo NectorGate = hardwareMap.get(Servo.class, "S2");
@@ -114,7 +114,7 @@ public class TeleOp extends LinearOpMode {
 
       launcherVelocityoffset += gamepad2.dpadUpWasPressed() ? 10 : 0;
       launcherVelocityoffset -= gamepad2.dpadDownWasPressed() ? 10 : 0;
-      double launchPower = distane *0.27027 + 1346.48649; //distane * .00043416 * .00043416 - distane * 1.2189 + 2608.59087;
+      double launchPower = 2000;//distane *0.27027 + 1346.48649; //distane * .00043416 * .00043416 - distane * 1.2189 + 2608.59087;
       Launcher.setVelocity(launchPower + launcherVelocityoffset);
 
       turretAimOffset += gamepad2.dpadRightWasPressed() ? .01 : 0;
@@ -131,7 +131,7 @@ public class TeleOp extends LinearOpMode {
       if(gamepad1.right_bumper) intakepower = 1;
       else if(gamepad1.left_bumper) intakepower = -1;
       else intakepower = 0;
-      if(gamepad1.right_trigger_pressed)intakepower = .6;
+      if(gamepad1.right_trigger_pressed)intakepower = 1;
       intake.setPower(intakepower);
 
       telemetry.addData("x",localizer.posX_mm);
