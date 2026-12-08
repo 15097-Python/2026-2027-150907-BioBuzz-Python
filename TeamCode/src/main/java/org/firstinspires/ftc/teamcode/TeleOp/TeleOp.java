@@ -22,9 +22,9 @@ import org.firstinspires.ftc.teamcode.Octomom.OctoQuadFWv3;
 
 @com.qualcomm.robotcore.eventloop.opmode.TeleOp(name = "!TeleOp")
 public class TeleOp extends LinearOpMode {
-  float robotHeadingR;
-  short robotMMPosX;
-  short robotMMPosY;
+  public static float robotHeadingR;
+  public static short robotMMPosX;
+  public static short robotMMPosY;
   final double motorMaxVelocity = 2400;//2400
   public AccelLimit yStick = new AccelLimit();
   public AccelLimit xStick = new AccelLimit();
@@ -37,27 +37,25 @@ public class TeleOp extends LinearOpMode {
   public double intakepower = 0;
   public static Boolean red;
   public static ElapsedTime timer = new ElapsedTime();
+  public DcMotorEx Launcher = hardwareMap.get(DcMotorEx.class, "Launcher");
+  public DcMotor intake = hardwareMap.get(DcMotor.class, "intake");
+  public Servo PollenGate = hardwareMap.get(Servo.class, "S1");
+  public Servo NectorGate = hardwareMap.get(Servo.class, "S2");
+  public Servo PollenTurret = hardwareMap.get(Servo.class, "S3");
+  public Servo NectorTurret = hardwareMap.get(Servo.class, "S4");
+
+  public DcMotorEx BR = hardwareMap.get(DcMotorEx.class, "BR");
+  public DcMotorEx BL = hardwareMap.get(DcMotorEx.class, "BL");
+  public DcMotorEx FL = hardwareMap.get(DcMotorEx.class, "FL");
+  public DcMotorEx FR = hardwareMap.get(DcMotorEx.class, "FR");
   @Override
   public void runOpMode(){
     //setting motors up
     OctoQuad oq =  hardwareMap.get(OctoQuad.class, "OQ");
     OctoQuad.LocalizerDataBlock localizer;
     localizer = new OctoQuad.LocalizerDataBlock();
-    DcMotorEx Launcher = hardwareMap.get(DcMotorEx.class, "Launcher");
     Launcher.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER,new PIDFCoefficients(200,0,0,13 ));
-    DcMotor intake = hardwareMap.get(DcMotor.class, "intake");
-    Servo PollenGate = hardwareMap.get(Servo.class, "S1");
-    Servo NectorGate = hardwareMap.get(Servo.class, "S2");
-    Servo PollenTurret = hardwareMap.get(Servo.class, "S3");
-    Servo NectorTurret = hardwareMap.get(Servo.class, "S4");
 
-    DcMotorEx BR = hardwareMap.get(DcMotorEx.class, "BR");
-    DcMotorEx BL = hardwareMap.get(DcMotorEx.class, "BL");
-    DcMotorEx FL = hardwareMap.get(DcMotorEx.class, "FL");
-    DcMotorEx FR = hardwareMap.get(DcMotorEx.class, "FR");
-    DcMotorEx Luncher = hardwareMap.get(DcMotorEx.class, "Launcher");
-    Servo PollenGate = hardwareMap.get(Servo.class, "S1");
-    Servo NectorGate = hardwareMap.get(Servo.class, "S2");
     FL.setDirection(DcMotor.Direction.REVERSE);
     BL.setDirection(DcMotor.Direction.REVERSE);
     FR.setDirection(DcMotor.Direction.FORWARD);
@@ -70,13 +68,16 @@ public class TeleOp extends LinearOpMode {
     if (gamepad1.b) red = true;
     if (gamepad1.x) red = false;
 
-    if(endautoposx == 0 && endautoposy == 0) {
+    if(robotMMPosX == 0 && robotMMPosY == 0) {
       if (red) {
         oq.setLocalizerPose(-1600, 958, 0);
       } else {
         oq.setLocalizerPose(1600, -958, (float) (Math.PI));
       }
-    }else oq.setLocalizerPose(endautoposx, endautoposy, endautorot);
+    }else {
+      oq.setLocalizerPose(endautoposx, endautoposy, endautorot);
+      telemetry.addLine("Auto Ran");
+    }
     telemetry.addData("red",red);
     telemetry.update();
     waitForStart();
