@@ -29,7 +29,7 @@ public class Constants {
         c.backRightDirection.set(DcMotorSimple.Direction.FORWARD);
     });
     public static OctoQuadConfig localizerConfig = new OctoQuadConfig(c -> {
-        c.name.set("OctoQuadFWv3");
+        c.name.set("OQ");
         c.xPodPort.set(0);
         c.yPodPort.set(1);
         c.ticksPerUnit.set(505.316944406);

@@ -2,6 +2,13 @@ package org.firstinspires.ftc.teamcode.Auto; // This should match the file locat
 
 import static com.pedropathing.api.Paths.line;
 
+import com.pedropathing.ivy.Command;
+import com.pedropathing.ivy.Scheduler;
+
+import static com.pedropathing.ivy.Scheduler.isScheduled;
+import static com.pedropathing.ivy.Scheduler.schedule;
+import static com.pedropathing.ivy.groups.Groups.sequential;
+import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 import com.pedropathing.api.PoseFactory;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
@@ -15,21 +22,31 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
 @Autonomous(name = "!auto")
 public class PedoAuto extends LinearOpMode {
 
-    private Follower follower = Constants.create(hardwareMap);
-    PoseFactory p = PoseFactory.radians();
-    Pose start = p.of(0,0,0);
-    Pose end = p.of(12,0,0);
 
-    private Path park() {
-        return line(start, end).linear(start, end);
-    }
     @Override
     public void runOpMode() throws InterruptedException {
+        Follower follower = Constants.create(hardwareMap);
 
-
+        PoseFactory p = PoseFactory.radians();
+        Pose start = p.of(0,0,0);
+        Pose end = p.of(60,0,3.14/2);
+        Path move = line(start, end).linear(start, end);
+        Path moveback = line(end, start).linear(end, start);
+        Command thereAndBack = sequential(
+                follow(follower,move),
+                follow(follower,moveback));
+        follower.setPose(start);
+        Scheduler.reset();
         waitForStart();
+        schedule(thereAndBack);
         while (opModeIsActive()){
-
+            follower.update();
+            Scheduler.execute();
+            telemetry.addData("X", follower.pose().x());
+            telemetry.addData("Y", follower.pose().y());
+            telemetry.addData("Heading", Math.toDegrees(follower.pose().heading()));
+            telemetry.addData("Follower Mode", follower.mode());
+            telemetry.update();
         }
     }
 }

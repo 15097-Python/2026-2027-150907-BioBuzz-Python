@@ -40,11 +40,11 @@ public class TeleOp extends LinearOpMode {
   @Override
   public void runOpMode(){
     //setting motors up
-    OctoQuad oq =  hardwareMap.get(OctoQuad.class, "OctoQuadFWv3");
+    OctoQuad oq =  hardwareMap.get(OctoQuad.class, "OQ");
     OctoQuad.LocalizerDataBlock localizer;
     localizer = new OctoQuad.LocalizerDataBlock();
     DcMotorEx Launcher = hardwareMap.get(DcMotorEx.class, "Launcher");
-    Launcher.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER,new PIDFCoefficients(100,0,0,13 ));
+    Launcher.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER,new PIDFCoefficients(200,0,0,13 ));
     DcMotor intake = hardwareMap.get(DcMotor.class, "intake");
     Servo PollenGate = hardwareMap.get(Servo.class, "S1");
     Servo NectorGate = hardwareMap.get(Servo.class, "S2");
@@ -84,6 +84,9 @@ public class TeleOp extends LinearOpMode {
       if(gamepad1.a){ oq.resetLocalizerAndCalibrateIMU();
         oq.setLocalizerPose(-1600,1600,0);
       }
+      if(gamepad1.y){ oq.resetLocalizerAndCalibrateIMU();
+        oq.setLocalizerPose(-1600,-1600,0);
+      }
       if (localizer.crcOk) {
         // Read and display valid localizer data here
         robotHeadingR = localizer.heading_rad;
@@ -114,7 +117,7 @@ public class TeleOp extends LinearOpMode {
 
       launcherVelocityoffset += gamepad2.dpadUpWasPressed() ? 10 : 0;
       launcherVelocityoffset -= gamepad2.dpadDownWasPressed() ? 10 : 0;
-      double launchPower = 2000;//distane *0.27027 + 1346.48649; //distane * .00043416 * .00043416 - distane * 1.2189 + 2608.59087;
+      double launchPower = 0.108108*distane+1806.75676;
       Launcher.setVelocity(launchPower + launcherVelocityoffset);
 
       turretAimOffset += gamepad2.dpadRightWasPressed() ? .01 : 0;
