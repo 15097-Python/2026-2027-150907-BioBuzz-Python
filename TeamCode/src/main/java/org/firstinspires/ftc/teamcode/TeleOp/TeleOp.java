@@ -1,44 +1,61 @@
 //Crosby//Jack//Crosby
 package org.firstinspires.ftc.teamcode.TeleOp;
-import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.hardwareMap;
+import static org.firstinspires.ftc.teamcode.Auto.PushAuto.endautoposx;
+import static org.firstinspires.ftc.teamcode.Auto.PushAuto.endautoposy;
+import static org.firstinspires.ftc.teamcode.Auto.PushAuto.endautorot;
 import static org.firstinspires.ftc.teamcode.DrivetrainMath.MotorpowerInputMath.MotorPowerArray;
 import static org.firstinspires.ftc.teamcode.Octomom.OctomomInitialization.OctomomInitializations;
+import static org.firstinspires.ftc.teamcode.Turrets.B29Math.AimerMath;
+import static org.firstinspires.ftc.teamcode.Turrets.B29Math.distane;
 
 import com.qualcomm.hardware.digitalchickenlabs.OctoQuad;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
-import com.qualcomm.robotcore.hardware.DcMotorSimple;
-import com.qualcomm.robotcore.hardware.NormalizedColorSensor;
+import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.DrivetrainMath.AccelLimit;
-import org.firstinspires.ftc.teamcode.DrivetrainMath.MotorpowerInputMath;
 
 import org.firstinspires.ftc.teamcode.Octomom.OctoQuadFWv3;
-import org.firstinspires.ftc.teamcode.Octomom.OctomomInitialization.*;
 
-@com.qualcomm.robotcore.eventloop.opmode.TeleOp(name = "TeleOp!!!uwu")
+@com.qualcomm.robotcore.eventloop.opmode.TeleOp(name = "!TeleOp")
 public class TeleOp extends LinearOpMode {
-  float robotHeadingR;
-  short robotMMPosX;
-  short robotMMPosY;
-  final double motorMaxVelocity = 99999999;
+  public static float robotHeadingR;
+  public static short robotMMPosX;
+  public static short robotMMPosY;
+  final double motorMaxVelocity = 2400;//2400
   public AccelLimit yStick = new AccelLimit();
   public AccelLimit xStick = new AccelLimit();
   public AccelLimit turn = new AccelLimit();
+  public double launcherVelocityoffset;
+  public double turretAimOffset;
+  public short xoffset = 0;
+  public short yoffset = 0;
+  public float rotationoffset = 0;
+  public double intakepower = 0;
+  public static Boolean red;
   public static ElapsedTime timer = new ElapsedTime();
+  public DcMotorEx Launcher = hardwareMap.get(DcMotorEx.class, "Launcher");
+  public DcMotor intake = hardwareMap.get(DcMotor.class, "intake");
+  public Servo PollenGate = hardwareMap.get(Servo.class, "S1");
+  public Servo NectorGate = hardwareMap.get(Servo.class, "S2");
+  public Servo PollenTurret = hardwareMap.get(Servo.class, "S3");
+  public Servo NectorTurret = hardwareMap.get(Servo.class, "S4");
+
+  public DcMotorEx BR = hardwareMap.get(DcMotorEx.class, "BR");
+  public DcMotorEx BL = hardwareMap.get(DcMotorEx.class, "BL");
+  public DcMotorEx FL = hardwareMap.get(DcMotorEx.class, "FL");
+  public DcMotorEx FR = hardwareMap.get(DcMotorEx.class, "FR");
   @Override
   public void runOpMode(){
     //setting motors up
-    OctoQuadFWv3 oq =  hardwareMap.get(OctoQuadFWv3.class, "OctoQuadFWv3");
-    OctoQuadFWv3.LocalizerDataBlock localizer;
-    localizer = new OctoQuadFWv3.LocalizerDataBlock();
-    DcMotorEx BR = hardwareMap.get(DcMotorEx.class, "BR");
-    DcMotorEx BL = hardwareMap.get(DcMotorEx.class, "BL");
-    DcMotorEx FL = hardwareMap.get(DcMotorEx.class, "FL");
-    DcMotorEx FR = hardwareMap.get(DcMotorEx.class, "FR");
+    OctoQuad oq =  hardwareMap.get(OctoQuad.class, "OQ");
+    OctoQuad.LocalizerDataBlock localizer;
+    localizer = new OctoQuad.LocalizerDataBlock();
+    Launcher.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER,new PIDFCoefficients(200,0,0,13 ));
+
     FL.setDirection(DcMotor.Direction.REVERSE);
     BL.setDirection(DcMotor.Direction.REVERSE);
     FR.setDirection(DcMotor.Direction.FORWARD);
@@ -48,16 +65,37 @@ public class TeleOp extends LinearOpMode {
     FR.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
     FL.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
     OctomomInitializations(oq);
+    if (gamepad1.b) red = true;
+    if (gamepad1.x) red = false;
+
+    if(robotMMPosX == 0 && robotMMPosY == 0) {
+      if (red) {
+        oq.setLocalizerPose(-1600, 958, 0);
+      } else {
+        oq.setLocalizerPose(1600, -958, (float) (Math.PI));
+      }
+    }else {
+      oq.setLocalizerPose(endautoposx, endautoposy, endautorot);
+      telemetry.addLine("Auto Ran");
+    }
+    telemetry.addData("red",red);
+    telemetry.update();
     waitForStart();
     while (opModeIsActive()) {
+      double slowmode = gamepad1.left_trigger_pressed ? .25 : 1;
+      boolean fireinthehole = gamepad1.right_trigger_pressed;
       oq.readLocalizerData(localizer);
-      if(gamepad1.dpad_down) oq.resetLocalizerAndCalibrateIMU();
-
+      if(gamepad1.a){ oq.resetLocalizerAndCalibrateIMU();
+        oq.setLocalizerPose(-1600,1600,0);
+      }
+      if(gamepad1.y){ oq.resetLocalizerAndCalibrateIMU();
+        oq.setLocalizerPose(-1600,-1600,0);
+      }
       if (localizer.crcOk) {
         // Read and display valid localizer data here
         robotHeadingR = localizer.heading_rad;
-        robotMMPosX = localizer.posX_mm;
-        robotMMPosY = localizer.posY_mm;
+        robotMMPosX = (short) (localizer.posX_mm + xoffset);
+        robotMMPosY = (short) (localizer.posY_mm + yoffset);
       }
 
       //Stick inputting, evaluating, and setting motor power
@@ -71,18 +109,37 @@ public class TeleOp extends LinearOpMode {
 
 
 
-      boolean slowmode = gamepad1.left_trigger_pressed;
-      boolean fireinthehole = gamepad1.right_trigger_pressed;
-      double[] motorpowerarray = MotorPowerArray(-xStick.currentVelocity, yStick.currentVelocity, turn.currentVelocity, robotHeadingR);
-      double BRmotorpower = motorpowerarray[0] ;
-      double BLmotorpower = motorpowerarray[1] ;
-      double FRmotorpower = motorpowerarray[2] ;
-      double FLmotorpower = motorpowerarray[3] ;
+      double[] motorpowerarray = MotorPowerArray(-xStick.targetVelocity, yStick.targetVelocity, turn.targetVelocity , robotHeadingR);
+      double BRmotorpower = motorpowerarray[0] * slowmode;
+      double BLmotorpower = motorpowerarray[1] * slowmode;
+      double FRmotorpower = motorpowerarray[2] * slowmode;
+      double FLmotorpower = motorpowerarray[3] * slowmode;
       BR.setVelocity(BRmotorpower*motorMaxVelocity);
       BL.setVelocity(BLmotorpower*motorMaxVelocity);
       FR.setVelocity(FRmotorpower*motorMaxVelocity);
       FL.setVelocity(FLmotorpower*motorMaxVelocity);
 
+      launcherVelocityoffset += gamepad2.dpadUpWasPressed() ? 10 : 0;
+      launcherVelocityoffset -= gamepad2.dpadDownWasPressed() ? 10 : 0;
+      double launchPower = 0.108108*distane+1806.75676;
+      Launcher.setVelocity(launchPower + launcherVelocityoffset);
+
+      turretAimOffset += gamepad2.dpadRightWasPressed() ? .01 : 0;
+      turretAimOffset -= gamepad2.dpadLeftWasPressed() ? .01 : 0;
+      double turretangle = AimerMath(localizer);
+      PollenTurret.setPosition(turretangle + turretAimOffset);
+      NectorTurret.setPosition(turretangle + turretAimOffset);
+
+      if(fireinthehole)PollenGate.setPosition(.15);
+      else PollenGate.setPosition(.3);
+      if(fireinthehole)NectorGate.setPosition(.15);
+      else NectorGate.setPosition(.3);
+
+      if(gamepad1.right_bumper) intakepower = 1;
+      else if(gamepad1.left_bumper) intakepower = -1;
+      else intakepower = 0;
+      if(gamepad1.right_trigger_pressed)intakepower = 1;
+      intake.setPower(intakepower);
 
       telemetry.addData("x",localizer.posX_mm);
       telemetry.addData("y",localizer.posY_mm);
@@ -95,6 +152,11 @@ public class TeleOp extends LinearOpMode {
       telemetry.addData("BLmotorspeed",BL.getVelocity());
       telemetry.addData("FRmotorspeed",FR.getVelocity());
       telemetry.addData("FLmotorspeed",FL.getVelocity());
+      telemetry.addData("distance",distane);
+      telemetry.addData("LauncherTargetVelocity", launcherVelocityoffset + launchPower);
+      telemetry.addData("LauncherRealVelocity",Launcher.getVelocity());
+      telemetry.addData("firing",fireinthehole);
+      telemetry.addData("turretPosition",turretangle + turretAimOffset);
       telemetry.update();
 
     }
