@@ -24,10 +24,10 @@ public class B29Math {
         float robotvy = localizer.velY_mmS;
         float targetx;
         float targety;
-        if(red)targety = 290F;
-        else targety = -290F;
-        if(robotx > 0)targetx = 254F;
-        else targetx = -254F;
+        if(roboty > 0)targety = 254F;
+        else targety = -254F;
+        targetx = -350  ;
+        //else targetx = 254F;
 
         float xdelta = targetx - robotx;
         float ydelta = targety - roboty;
