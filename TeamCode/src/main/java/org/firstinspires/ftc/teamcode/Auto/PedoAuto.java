@@ -9,14 +9,20 @@ import static com.pedropathing.ivy.Scheduler.isScheduled;
 import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
+import static org.firstinspires.ftc.teamcode.Octomom.OctomomInitialization.OctomomInitializations;
+import static org.firstinspires.ftc.teamcode.TeleOp.TeleOp.robotHeadingR;
+import static org.firstinspires.ftc.teamcode.TeleOp.TeleOp.robotMMPosX;
+import static org.firstinspires.ftc.teamcode.TeleOp.TeleOp.robotMMPosY;
 import com.pedropathing.api.PoseFactory;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
+import com.qualcomm.hardware.digitalchickenlabs.OctoQuad;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 
+import org.firstinspires.ftc.teamcode.Octomom.OctomomInitialization;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 @Autonomous(name = "!auto")
@@ -25,11 +31,18 @@ public class PedoAuto extends LinearOpMode {
 
     @Override
     public void runOpMode() throws InterruptedException {
+        OctoQuad oq =  hardwareMap.get(OctoQuad.class, "OQ");
+        OctoQuad.LocalizerDataBlock localizer;
+        localizer = new OctoQuad.LocalizerDataBlock();
         Follower follower = Constants.create(hardwareMap);
+        OctomomInitializations(oq);
+        oq.setLocalizerPose(-1600, 958, 0);
+
 
         PoseFactory p = PoseFactory.radians();
         Pose start = p.of(0,0,0);
         Pose end = p.of(60,0,3.14/2);
+        Pose park = p.of(0,96,0);
         Path move = line(start, end).linear(start, end);
         Path moveback = line(end, start).linear(end, start);
         Command thereAndBack = sequential(
@@ -42,6 +55,12 @@ public class PedoAuto extends LinearOpMode {
         while (opModeIsActive()){
             follower.update();
             Scheduler.execute();
+            if (localizer.crcOk) {
+                // Read and display valid localizer data here
+                robotHeadingR = localizer.heading_rad;
+                robotMMPosX = localizer.posX_mm;
+                robotMMPosY = localizer.posY_mm;
+            }
             telemetry.addData("X", follower.pose().x());
             telemetry.addData("Y", follower.pose().y());
             telemetry.addData("Heading", Math.toDegrees(follower.pose().heading()));
