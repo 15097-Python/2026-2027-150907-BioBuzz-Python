@@ -101,10 +101,6 @@ public class TeleOp extends LinearOpMode {
         robotMMPosY = (short) (localizer.posY_mm + yoffset);
       }
 
-      if(gamepad1.right_bumper)PollenGate.setPosition(0);
-      else PollenGate.setPosition(1);
-      if(gamepad1.right_bumper)NectorGate.setPosition(0);
-      else NectorGate.setPosition(1);
       //Stick inputting, evaluating, and setting motor power
 
       yStick.setTargetVelocity(gamepad1.left_stick_y);
@@ -146,11 +142,11 @@ public class TeleOp extends LinearOpMode {
       else if(gamepad1.left_bumper) intakepower = -.5;
       else intakepower = 0;
       if(fireinthehole){
-        intakepower = .9;
-        transferpower = .9;
-      }
+        intakepower = 1;
+        transferpower = 1;
+      }else transferpower = 0;
       intake.setPower(intakepower);
-      transfer.setPower(transferpower);
+      transfer.setPower(-transferpower);
 
       telemetry.addData("x",localizer.posX_mm);
       telemetry.addData("y",localizer.posY_mm);

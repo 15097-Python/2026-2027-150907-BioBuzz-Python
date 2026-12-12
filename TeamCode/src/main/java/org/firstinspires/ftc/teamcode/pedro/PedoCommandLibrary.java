@@ -18,6 +18,7 @@ public class PedoCommandLibrary {
     private ElapsedTime timer = new ElapsedTime();
 
     private double shoottime;
+    private double intaketime;
 
     public PedoCommandLibrary(HardwareMap hardwareMap) {
         Launcher = hardwareMap.get(DcMotorEx.class, "Launcher");
@@ -49,20 +50,23 @@ public class PedoCommandLibrary {
                     intake.setPower(0);
                 });
     }
-    Command intakeBalls = Command.build()
-            .setStart(() -> {
-                intake.setPower(1);
-                // executed on start
-            })
-            .setExecute(() -> {
-                // executed on execute
-            })
-            .setDone(() -> {
-                // return true to end the command
-                return false;
-            })
-            .setEnd(endCondition -> {
-                // executed on end
-                intake.setPower(0);
-            });
+    public Command intakeBalls() {
+        return Command.build()
+                .setStart(() -> {
+                    intake.setPower(1);
+                    intaketime = timer.milliseconds();
+                    // executed on start
+                })
+                .setExecute(() -> {
+                    // executed on execute
+                })
+                .setDone(() -> {
+                    if (intaketime + 1000 < timer.milliseconds()) return (true);
+                    return (false);
+                })
+                .setEnd(endCondition -> {
+                    // executed on end
+                    intake.setPower(0);
+                });
+    }
 }
