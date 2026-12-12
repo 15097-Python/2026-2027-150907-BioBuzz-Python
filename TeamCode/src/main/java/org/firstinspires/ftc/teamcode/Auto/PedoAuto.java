@@ -6,8 +6,8 @@ import static com.pedropathing.api.Paths.line;
 import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.Scheduler;
 
-import static com.pedropathing.ivy.Scheduler.isScheduled;
 import static com.pedropathing.ivy.Scheduler.schedule;
+import static com.pedropathing.ivy.groups.Groups.parallel;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 import static org.firstinspires.ftc.teamcode.Octomom.OctomomInitialization.OctomomInitializations;
@@ -18,10 +18,8 @@ import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
 import com.qualcomm.hardware.digitalchickenlabs.OctoQuad;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
-import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import org.firstinspires.ftc.teamcode.pedro.PedoCommandLibrary;
-import org.firstinspires.ftc.teamcode.Octomom.OctomomInitialization;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 @Autonomous(name = "!auto")
@@ -40,16 +38,33 @@ public class PedoAuto extends LinearOpMode {
         PedoCommandLibrary command = new PedoCommandLibrary(hardwareMap);
 
         PoseFactory p = PoseFactory.radians();
+
         Pose start = p.of(0,0,0);
-        Pose end = p.of(60,0,3.14/2);
+        Pose shoot = p.of(60,0,3.14/2);
         Pose park = p.of(0,96,0);
-        Pose pully = p.of(10,10,0);
-        Path move = line(start, end).linear(start, end);
-        Path moveback = curve(end, pully, park).linear(end, park);
+        Pose pickup = p.of(0,-12,-3.14/2);
+        Pose anchor1 = p.of(10,10,0);
+
+        Path move = line(start, shoot).linear(start, shoot);
+        Path intake = curve(shoot, anchor1, pickup).linear(shoot,pickup);
+        Path refiremove = curve(pickup, anchor1, shoot).linear(shoot, park);
+        Path parkmove = curve(shoot,anchor1,park).linear(shoot,park);
+
+        Command shootToIntake = parallel(command.intakeBalls(),follow(follower,intake));
+        Command startToShoot = follow(follower,move);
+        Command fire = follow(follower,move);
+        Command intakeToShoot = follow(follower,refiremove);
+        Command shootToPark = follow(follower,parkmove);
+
+
         Command thereAndBack = sequential(
-                follow(follower,move),
-                command.shootBalls(),
-                follow(follower,moveback));
+                startToShoot,
+                fire,
+                shootToIntake,
+                intakeToShoot,
+                fire,
+                shootToPark
+        );
         follower.setPose(start);
         Scheduler.reset();
         waitForStart();

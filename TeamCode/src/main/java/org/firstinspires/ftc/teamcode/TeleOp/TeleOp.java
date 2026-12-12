@@ -142,11 +142,11 @@ public class TeleOp extends LinearOpMode {
       else if(gamepad1.left_bumper) intakepower = -.5;
       else intakepower = 0;
       if(fireinthehole){
-        intakepower = .9;
-        transferpower = .9;
-      }
+        intakepower = 1;
+        transferpower = 1;
+      }else transferpower = 0;
       intake.setPower(intakepower);
-      transfer.setPower(transferpower);
+      transfer.setPower(-transferpower);
 
       telemetry.addData("x",localizer.posX_mm);
       telemetry.addData("y",localizer.posY_mm);
