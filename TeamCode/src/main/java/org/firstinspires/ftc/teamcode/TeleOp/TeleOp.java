@@ -37,21 +37,24 @@ public class TeleOp extends LinearOpMode {
   public double intakepower = 0;
   public static Boolean red;
   public static ElapsedTime timer = new ElapsedTime();
-  public DcMotorEx Launcher = hardwareMap.get(DcMotorEx.class, "Launcher");
-  public DcMotor intake = hardwareMap.get(DcMotor.class, "intake");
-  public Servo PollenGate = hardwareMap.get(Servo.class, "S1");
+
+  //public DcMotorEx Launcher = hardwareMap.get(DcMotorEx.class, "Launcher");
+  //public DcMotor intake = hardwareMap.get(DcMotor.class, "intake");
+
+  public Servo PollenGate = hardwareMap.get(Servo.class, "S1");/*
   public Servo NectorGate = hardwareMap.get(Servo.class, "S2");
   public Servo PollenTurret = hardwareMap.get(Servo.class, "S3");
-  public Servo NectorTurret = hardwareMap.get(Servo.class, "S4");
-
+  public Servo NectorTurret = hardwareMap.get(Servo.class, "S4");*/
+/*
   public DcMotorEx BR = hardwareMap.get(DcMotorEx.class, "BR");
   public DcMotorEx BL = hardwareMap.get(DcMotorEx.class, "BL");
   public DcMotorEx FL = hardwareMap.get(DcMotorEx.class, "FL");
   public DcMotorEx FR = hardwareMap.get(DcMotorEx.class, "FR");
+  //public OctoQuad oq =  hardwareMap.get(OctoQuad.class, "OQ");*/
   @Override
   public void runOpMode(){
     //setting motors up
-    OctoQuad oq =  hardwareMap.get(OctoQuad.class, "OQ");
+    /*
     OctoQuad.LocalizerDataBlock localizer;
     localizer = new OctoQuad.LocalizerDataBlock();
     Launcher.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER,new PIDFCoefficients(200,0,0,13 ));
@@ -79,9 +82,9 @@ public class TeleOp extends LinearOpMode {
       telemetry.addLine("Auto Ran");
     }
     telemetry.addData("red",red);
-    telemetry.update();
+    telemetry.update();*/
     waitForStart();
-    while (opModeIsActive()) {
+    while (opModeIsActive()) {/*
       double slowmode = gamepad1.left_trigger_pressed ? .25 : 1;
       boolean fireinthehole = gamepad1.right_trigger_pressed;
       oq.readLocalizerData(localizer);
@@ -158,7 +161,7 @@ public class TeleOp extends LinearOpMode {
       telemetry.addData("firing",fireinthehole);
       telemetry.addData("turretPosition",turretangle + turretAimOffset);
       telemetry.update();
-
+      */
     }
   }
 }
