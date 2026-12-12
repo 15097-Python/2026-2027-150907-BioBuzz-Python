@@ -25,7 +25,7 @@ public class PedoCommandLibrary {
         PollenGate = hardwareMap.get(Servo.class, "S1");
     }
 
-    public  Command shootBalls() {
+    public Command shootBalls() {
         return Command.build()
                 .setStart(() -> {
                     // executed on start
