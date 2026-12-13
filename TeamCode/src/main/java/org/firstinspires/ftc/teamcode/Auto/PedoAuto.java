@@ -12,6 +12,12 @@ import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 import static org.firstinspires.ftc.teamcode.Octomom.OctomomInitialization.OctomomInitializations;
 import static org.firstinspires.ftc.teamcode.Publiouos.Variables.*;
+import static org.firstinspires.ftc.teamcode.TeleOp.TeleOp.firepoweradd;
+import static org.firstinspires.ftc.teamcode.TeleOp.TeleOp.firepowermultiplier;
+import static org.firstinspires.ftc.teamcode.TeleOp.TeleOp.p;
+import static org.firstinspires.ftc.teamcode.Turrets.B29Math.AimerMath;
+import static org.firstinspires.ftc.teamcode.Turrets.B29Math.distane;
+
 import com.pedropathing.api.PoseFactory;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
@@ -19,6 +25,11 @@ import com.pedropathing.paths.Path;
 import com.qualcomm.hardware.digitalchickenlabs.OctoQuad;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.hardware.PIDFCoefficients;
+import com.qualcomm.robotcore.hardware.Servo;
+
 import org.firstinspires.ftc.teamcode.pedro.PedoCommandLibrary;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
@@ -28,37 +39,55 @@ public class PedoAuto extends LinearOpMode {
 
     @Override
     public void runOpMode() throws InterruptedException {
+        DcMotorEx Launcher = hardwareMap.get(DcMotorEx.class, "Launcher");
+        Launcher.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER,new PIDFCoefficients(p,0,0,13 ));
+
+        DcMotor intake = hardwareMap.get(DcMotor.class, "intake");
+        DcMotor transfer = hardwareMap.get(DcMotor.class, "transfer");
+        Servo PollenGate = hardwareMap.get(Servo.class, "S1");
+        Servo NectorGate = hardwareMap.get(Servo.class, "S2");
+        Servo PollenTurret;
+
+        try {
+            PollenTurret = hardwareMap.get(Servo.class, "S3");
+            telemetry.addLine("Pollen Turret FOUND");
+        } catch (Exception e) {
+            telemetry.addData("Pollen Turret ERROR", e.toString());
+            telemetry.update();
+            throw e;
+        }
+        Servo NectorTurret = hardwareMap.get(Servo.class, "S4");
+
+        DcMotorEx BR = hardwareMap.get(DcMotorEx.class, "BR");
+        DcMotorEx BL = hardwareMap.get(DcMotorEx.class, "BL");
+        DcMotorEx FL = hardwareMap.get(DcMotorEx.class, "FL");
+        DcMotorEx FR = hardwareMap.get(DcMotorEx.class, "FR");
         OctoQuad oq =  hardwareMap.get(OctoQuad.class, "OQ");
         OctoQuad.LocalizerDataBlock localizer;
         localizer = new OctoQuad.LocalizerDataBlock();
         Follower follower = Constants.create(hardwareMap);
         OctomomInitializations(oq);
-        oq.setLocalizerPose(-1600, 958, 0);
+        oq.setLocalizerPose(-315, -1600, 3.14F);
 
         PedoCommandLibrary command = new PedoCommandLibrary(hardwareMap);
 
         PoseFactory p = PoseFactory.radians();
 
         Pose start = p.of(0,0,0);
-        Pose shoot = p.of(60,0,3.14/2);
-        Pose park = p.of(0,96,0);
-        Pose pickup = p.of(0,-12,-3.14/2);
+        Pose pickup = p.of(54,0,0);
+        Pose park = p.of(54,96,0);
         Pose anchor1 = p.of(10,10,0);
 
-        Path move = line(start, shoot).linear(start, shoot);
-        Path intake = curve(shoot, anchor1, pickup).linear(shoot,pickup);
-        Path refiremove = curve(pickup, anchor1, shoot).linear(shoot, park);
-        Path parkmove = curve(shoot,anchor1,park).linear(shoot,park);
+        Path intakemove = line(start, pickup).linear(start,pickup);
+        Path refiremove = line(pickup, start).linear(pickup, start);
+        Path parkmove = curve(start,anchor1,park).linear(start,park);
 
-        Command shootToIntake = parallel(command.intakeBalls(),follow(follower,intake));
-        Command startToShoot = follow(follower,move);
-        Command fire = follow(follower,move);
+        Command shootToIntake = parallel(command.intakeBalls(),follow(follower, intakemove));
+        Command fire = command.shootBalls();
         Command intakeToShoot = follow(follower,refiremove);
         Command shootToPark = follow(follower,parkmove);
 
-
         Command thereAndBack = sequential(
-                startToShoot,
                 fire,
                 shootToIntake,
                 intakeToShoot,
@@ -70,6 +99,11 @@ public class PedoAuto extends LinearOpMode {
         waitForStart();
         schedule(thereAndBack);
         while (opModeIsActive()){
+            double turretangle = AimerMath(localizer);
+            PollenTurret.setPosition(turretangle);
+            double launchPower = firepowermultiplier*distane+firepoweradd;
+            Launcher.setVelocity(launchPower);
+
             follower.update();
             Scheduler.execute();
             if (localizer.crcOk) {
