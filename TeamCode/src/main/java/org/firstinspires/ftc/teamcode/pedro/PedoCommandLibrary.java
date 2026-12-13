@@ -40,18 +40,22 @@ public class PedoCommandLibrary {
                 .setStart(() -> {
                     // executed on start
 
-                    PollenGate.setPosition(.15);
-                    NectorGate.setPosition(.15);
+                    PollenGate.setPosition(3);
+                    NectorGate.setPosition(3);
+
                     shoottime = timer.milliseconds();
                     intake.setPower(.5);
-                    transfer.setPower(1);
+                    transfer.setPower(-1);
 
                 })
                 .setExecute(() -> {
-
+                    if (shoottime + 3000 < timer.milliseconds()) {
+                        PollenGate.setPosition(.15);
+                        NectorGate.setPosition(.15);
+                    }
                 })
                 .setDone(() -> {
-                    if (shoottime + 1000 < timer.milliseconds()) return (true);
+                    if (shoottime + 5000 < timer.milliseconds()) return (true);
                     return (false);
 
                     // return true to end the command
@@ -75,7 +79,7 @@ public class PedoCommandLibrary {
                     // executed on execute
                 })
                 .setDone(() -> {
-                    if (intaketime + 1000 < timer.milliseconds()) return (true);
+                    if (intaketime + 3000 < timer.milliseconds()) return (true);
                     return (false);
                 })
                 .setEnd(endCondition -> {
