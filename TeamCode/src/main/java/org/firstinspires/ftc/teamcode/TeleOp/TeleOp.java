@@ -9,6 +9,7 @@ import static org.firstinspires.ftc.teamcode.Turrets.B29Math.AimerMath;
 import static org.firstinspires.ftc.teamcode.Turrets.B29Math.distane;
 import static org.firstinspires.ftc.teamcode.Publiouos.Variables.*;
 
+import com.acmerobotics.dashboard.config.Config;
 import com.qualcomm.hardware.digitalchickenlabs.OctoQuad;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
@@ -22,6 +23,7 @@ import org.firstinspires.ftc.teamcode.DrivetrainMath.AccelLimit;
 import org.firstinspires.ftc.teamcode.Octomom.OctoQuadFWv3;
 
 @com.qualcomm.robotcore.eventloop.opmode.TeleOp(name = "!TeleOp")
+@Config
 public class TeleOp extends LinearOpMode {
 
   final double motorMaxVelocity = 2400;//2400
@@ -37,6 +39,9 @@ public class TeleOp extends LinearOpMode {
   public double transferpower = 0;
   public static Boolean red;
   public static ElapsedTime timer = new ElapsedTime();
+  public static double p = 250;
+  public static double firepoweradd = 1806.75676;
+  public static double firepowermultiplier = 0.108108;
 
 
   @Override
@@ -57,7 +62,7 @@ public class TeleOp extends LinearOpMode {
     OctoQuad oq =  hardwareMap.get(OctoQuad.class, "OQ");
     OctoQuad.LocalizerDataBlock localizer;
     localizer = new OctoQuad.LocalizerDataBlock();
-    Launcher.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER,new PIDFCoefficients(200,0,0,13 ));
+    Launcher.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER,new PIDFCoefficients(250,0,0,13 ));
 
     FL.setDirection(DcMotor.Direction.REVERSE);
     BL.setDirection(DcMotor.Direction.REVERSE);
@@ -89,10 +94,10 @@ public class TeleOp extends LinearOpMode {
       boolean fireinthehole = gamepad1.right_trigger_pressed;
       oq.readLocalizerData(localizer);
       if(gamepad1.a){ oq.resetLocalizerAndCalibrateIMU();
-        oq.setLocalizerPose(-1600,1600,0);
+        oq.setLocalizerPose(robotMMPosX,robotMMPosY,0);
       }
       if(gamepad1.y){ oq.resetLocalizerAndCalibrateIMU();
-        oq.setLocalizerPose(-1600,-1600,0);
+        oq.setLocalizerPose(-1600,-914,0);
       }
       if (localizer.crcOk) {
         // Read and display valid localizer data here
@@ -124,7 +129,7 @@ public class TeleOp extends LinearOpMode {
 
       launcherVelocityoffset += gamepad2.dpadUpWasPressed() ? 10 : 0;
       launcherVelocityoffset -= gamepad2.dpadDownWasPressed() ? 10 : 0;
-      double launchPower = 0.108108*distane+1806.75676;
+      double launchPower = firepowermultiplier*distane+firepoweradd;
       Launcher.setVelocity(launchPower + launcherVelocityoffset);
 
       turretAimOffset += gamepad2.dpadRightWasPressed() ? .01 : 0;
