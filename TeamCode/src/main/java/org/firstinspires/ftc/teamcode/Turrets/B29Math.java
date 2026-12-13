@@ -26,7 +26,7 @@ public class B29Math {
         float targety;
         if(roboty > 0)targety = 254F;
         else targety = -254F;
-        targetx = -350  ;
+        targetx = -300  ;
         //else targetx = 254F;
 
         float xdelta = targetx - robotx;
