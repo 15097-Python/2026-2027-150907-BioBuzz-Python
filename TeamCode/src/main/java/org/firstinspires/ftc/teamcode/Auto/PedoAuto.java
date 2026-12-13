@@ -29,6 +29,7 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 import com.qualcomm.robotcore.hardware.Servo;
+import com.qualcomm.robotcore.hardware.ServoImplEx;
 
 import org.firstinspires.ftc.teamcode.pedro.PedoCommandLibrary;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
@@ -42,32 +43,29 @@ public class PedoAuto extends LinearOpMode {
         DcMotorEx Launcher = hardwareMap.get(DcMotorEx.class, "Launcher");
         Launcher.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER,new PIDFCoefficients(p,0,0,13 ));
 
+        ServoImplEx g = hardwareMap.get(ServoImplEx.class, "S1");
+        telemetry.addData("pwm enabled", g.isPwmEnabled());
+        telemetry.addData("pulse range us", g.getPwmRange().usPulseLower + " - " + g.getPwmRange().usPulseUpper);
+        telemetry.update();
+
         DcMotor intake = hardwareMap.get(DcMotor.class, "intake");
         DcMotor transfer = hardwareMap.get(DcMotor.class, "transfer");
         Servo PollenGate = hardwareMap.get(Servo.class, "S1");
         Servo NectorGate = hardwareMap.get(Servo.class, "S2");
-        Servo PollenTurret;
-
-        try {
-            PollenTurret = hardwareMap.get(Servo.class, "S3");
-            telemetry.addLine("Pollen Turret FOUND");
-        } catch (Exception e) {
-            telemetry.addData("Pollen Turret ERROR", e.toString());
-            telemetry.update();
-            throw e;
-        }
+        Servo PollenTurret = hardwareMap.get(Servo.class, "S3");
         Servo NectorTurret = hardwareMap.get(Servo.class, "S4");
-
         DcMotorEx BR = hardwareMap.get(DcMotorEx.class, "BR");
         DcMotorEx BL = hardwareMap.get(DcMotorEx.class, "BL");
         DcMotorEx FL = hardwareMap.get(DcMotorEx.class, "FL");
         DcMotorEx FR = hardwareMap.get(DcMotorEx.class, "FR");
         OctoQuad oq =  hardwareMap.get(OctoQuad.class, "OQ");
+
+
         OctoQuad.LocalizerDataBlock localizer;
         localizer = new OctoQuad.LocalizerDataBlock();
         Follower follower = Constants.create(hardwareMap);
         OctomomInitializations(oq);
-        oq.setLocalizerPose(-315, -1600, 3.14F);
+        oq.setLocalizerPose(-315, -1600, 0);
 
         PedoCommandLibrary command = new PedoCommandLibrary(hardwareMap);
 
@@ -96,16 +94,22 @@ public class PedoAuto extends LinearOpMode {
         );
         follower.setPose(start);
         Scheduler.reset();
+        telemetry.addData("turretangle",PollenTurret.getPosition());
+        telemetry.update();
         waitForStart();
         schedule(thereAndBack);
         while (opModeIsActive()){
+
             double turretangle = AimerMath(localizer);
             PollenTurret.setPosition(turretangle);
+            NectorTurret.setPosition(turretangle);
             double launchPower = firepowermultiplier*distane+firepoweradd;
             Launcher.setVelocity(launchPower);
-
             follower.update();
             Scheduler.execute();
+            oq.readLocalizerData();
+            oq.readLocalizerData(localizer);
+            oq.readLocalizerData(localizer);
             if (localizer.crcOk) {
                 // Read and display valid localizer data here
                 robotHeadingR = localizer.heading_rad;
@@ -115,7 +119,16 @@ public class PedoAuto extends LinearOpMode {
             telemetry.addData("X", follower.pose().x());
             telemetry.addData("Y", follower.pose().y());
             telemetry.addData("Heading", Math.toDegrees(follower.pose().heading()));
+            telemetry.addData("OQX", robotMMPosX);
+            telemetry.addData("OQY", robotMMPosY);
+            telemetry.addData("OQHeading", robotHeadingR);
             telemetry.addData("Follower Mode", follower.mode());
+            telemetry.addData("Turret AngleTarget", turretangle);
+            telemetry.addData("Turret AngleReal", PollenTurret.getPosition());
+            telemetry.addData("Turret AngleReal", PollenGate.getPosition());
+            telemetry.addData("Pollen Turret PWM", PollenTurret.getController().getPwmStatus());
+            telemetry.addData("Pollen Gate PWM", PollenGate.getController().getPwmStatus());
+
             telemetry.update();
         }
     }

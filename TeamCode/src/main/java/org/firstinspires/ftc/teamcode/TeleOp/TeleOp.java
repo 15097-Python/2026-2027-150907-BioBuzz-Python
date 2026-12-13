@@ -69,7 +69,7 @@ public class TeleOp extends LinearOpMode {
     FR.setDirection(DcMotor.Direction.FORWARD);
     BR.setDirection(DcMotor.Direction.FORWARD);
     BR.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-    FL.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+    BL.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
     FR.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
     FL.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
     OctomomInitializations(oq);
@@ -93,10 +93,11 @@ public class TeleOp extends LinearOpMode {
       double slowmode = gamepad1.left_trigger_pressed ? .25 : 1;
       boolean fireinthehole = gamepad1.right_trigger_pressed;
       oq.readLocalizerData(localizer);
-      if(gamepad1.a){ oq.resetLocalizerAndCalibrateIMU();
+      if(gamepad1.a){
         oq.setLocalizerPose(robotMMPosX,robotMMPosY,0);
       }
-      if(gamepad1.y){ oq.resetLocalizerAndCalibrateIMU();
+      if(gamepad1.y){
+        oq.resetLocalizerAndCalibrateIMU();
         oq.setLocalizerPose(-1600,-914,0);
       }
       if (localizer.crcOk) {
