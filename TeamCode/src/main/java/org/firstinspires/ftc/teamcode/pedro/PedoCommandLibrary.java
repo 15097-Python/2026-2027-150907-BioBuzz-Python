@@ -18,6 +18,8 @@ public class PedoCommandLibrary {
     private Servo PollenGate;
     private DcMotor transfer;
     private Servo PollenTurret;
+    private Servo NectorTurret;
+    private Servo NectorGate;
     private ElapsedTime timer = new ElapsedTime();
 
     private double shoottime;
@@ -29,6 +31,8 @@ public class PedoCommandLibrary {
         this.transfer = hardwareMap.get(DcMotor.class, "transfer");
         this.PollenGate = hardwareMap.get(Servo.class, "S1");
         this.PollenTurret = hardwareMap.get(Servo.class, "S3");
+        this.NectorGate = hardwareMap.get(Servo.class, "S2");
+        this.NectorTurret = hardwareMap.get(Servo.class, "S4");
     }
 
     public Command shootBalls() {
@@ -37,6 +41,7 @@ public class PedoCommandLibrary {
                     // executed on start
 
                     PollenGate.setPosition(.15);
+                    NectorGate.setPosition(.15);
                     shoottime = timer.milliseconds();
                     intake.setPower(.5);
                     transfer.setPower(1);
@@ -54,6 +59,7 @@ public class PedoCommandLibrary {
                 .setEnd(endCondition -> {
                     // executed on end
                     PollenGate.setPosition(.3);
+                    NectorGate.setPosition(.3);
                     intake.setPower(0);
                     transfer.setPower(0);
                 });
