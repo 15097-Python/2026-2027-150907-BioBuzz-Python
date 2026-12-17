@@ -25,7 +25,8 @@ import org.firstinspires.ftc.teamcode.Octomom.OctoQuadFWv3;
 @com.qualcomm.robotcore.eventloop.opmode.TeleOp(name = "!TeleOp")
 @Config
 public class TeleOp extends LinearOpMode {
-
+  public static Boolean normalTelemetry = false;
+  public static Boolean pidfTelemetry = false;
   final double motorMaxVelocity = 2400;//2400
   public AccelLimit yStick = new AccelLimit();
   public AccelLimit xStick = new AccelLimit();
@@ -40,8 +41,8 @@ public class TeleOp extends LinearOpMode {
   public static Boolean red;
   public static ElapsedTime timer = new ElapsedTime();
   public static double p = 250;
-  public static double firepoweradd = 1856.75676;
-  public static double firepowermultiplier = 0.118108;
+  public static double firepoweradd = 1806.75676;
+  public static double firepowermultiplier = 0.108108;
 
 
   @Override
@@ -153,24 +154,68 @@ public class TeleOp extends LinearOpMode {
       }else transferpower = 0;
       intake.setPower(intakepower);
       transfer.setPower(-transferpower);
+      if(normalTelemetry) {
+        telemetry.addData("x", localizer.posX_mm);
+        telemetry.addData("y", localizer.posY_mm);
+        telemetry.addData("BRmotorpower", BRmotorpower);
+        telemetry.addData("BLmotorpower", BLmotorpower);
+        telemetry.addData("FRmotorpower", FRmotorpower);
+        telemetry.addData("FLmotorpower", FLmotorpower);
+        telemetry.addData("robotheading", robotHeadingR);
+        telemetry.addData("BRmotorspeed", BR.getVelocity());
+        telemetry.addData("BLmotorspeed", BL.getVelocity());
+        telemetry.addData("FRmotorspeed", FR.getVelocity());
+        telemetry.addData("FLmotorspeed", FL.getVelocity());
+        telemetry.addData("distance", distane);
+        telemetry.addData("LauncherTargetVelocity", launcherVelocityoffset + launchPower);
+        telemetry.addData("LauncherRealVelocity", Launcher.getVelocity());
+        telemetry.addData("firing", fireinthehole);
+        telemetry.addData("turretPosition", turretangle + turretAimOffset);
+      }
+      if(pidfTelemetry) {
+        telemetry.setAutoClear(false);
 
-      telemetry.addData("x",localizer.posX_mm);
-      telemetry.addData("y",localizer.posY_mm);
-      telemetry.addData("BRmotorpower",BRmotorpower);
-      telemetry.addData("BLmotorpower",BLmotorpower);
-      telemetry.addData("FRmotorpower",FRmotorpower);
-      telemetry.addData("FLmotorpower",FLmotorpower);
-      telemetry.addData("robotheading",robotHeadingR);
-      telemetry.addData("BRmotorspeed",BR.getVelocity());
-      telemetry.addData("BLmotorspeed",BL.getVelocity());
-      telemetry.addData("FRmotorspeed",FR.getVelocity());
-      telemetry.addData("FLmotorspeed",FL.getVelocity());
-      telemetry.addData("distance",distane);
-      telemetry.addData("LauncherTargetVelocity", launcherVelocityoffset + launchPower);
-      telemetry.addData("LauncherRealVelocity",Launcher.getVelocity());
-      telemetry.addData("firing",fireinthehole);
-      telemetry.addData("turretPosition",turretangle + turretAimOffset);
-      telemetry.update();
+        if (launchPower < 2100 && launchPower > 2050) telemetry.addLine("---------------------8");
+        else if (launchPower < 2050 && launchPower > 2000)
+          telemetry.addLine("--------------------8-");
+        else if (launchPower < 2000 && launchPower > 1950)
+          telemetry.addLine("-------------------8--");
+        else if (launchPower < 1950 && launchPower > 1900)
+          telemetry.addLine("------------------8---");
+        else if (launchPower < 1900 && launchPower > 1850)
+          telemetry.addLine("-----------------8----");
+        else if (launchPower < 1850 && launchPower > 1800)
+          telemetry.addLine("----------------8-----");
+        else if (launchPower < 1800 && launchPower > 1750)
+          telemetry.addLine("---------------8------");
+        else if (launchPower < 1750 && launchPower > 1700)
+          telemetry.addLine("--------------8-------");
+        else if (launchPower < 1700 && launchPower > 1650)
+          telemetry.addLine("-------------8--------");
+        else if (launchPower < 1650 && launchPower > 1600)
+          telemetry.addLine("------------8---------");
+        else if (launchPower < 1600 && launchPower > 1550)
+          telemetry.addLine("-----------8----------");
+        else if (launchPower < 1550 && launchPower > 1500)
+          telemetry.addLine("----------8-----------");
+        else if (launchPower < 1500 && launchPower > 1450)
+          telemetry.addLine("---------8------------");
+        else if (launchPower < 1450 && launchPower > 1400)
+          telemetry.addLine("--------8-------------");
+        else if (launchPower < 1400 && launchPower > 1350)
+          telemetry.addLine("-------8--------------");
+        else if (launchPower < 1350 && launchPower > 1300)
+          telemetry.addLine("------8---------------");
+        else if (launchPower < 1300 && launchPower > 1250)
+          telemetry.addLine("-----8----------------");
+        else if (launchPower < 1250 && launchPower > 1200)
+          telemetry.addLine("----8-----------------");
+        else if (launchPower < 1200 && launchPower > 1150)
+          telemetry.addLine("---8------------------");
+        else if (launchPower < 1150 && launchPower > 1100)
+          telemetry.addLine("--8-------------------");
+      }
+      if(normalTelemetry || pidfTelemetry) telemetry.update();
 
     }
   }

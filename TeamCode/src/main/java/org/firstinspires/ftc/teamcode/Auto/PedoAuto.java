@@ -43,11 +43,6 @@ public class PedoAuto extends LinearOpMode {
         DcMotorEx Launcher = hardwareMap.get(DcMotorEx.class, "Launcher");
         Launcher.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER,new PIDFCoefficients(p,0,0,13 ));
 
-        ServoImplEx g = hardwareMap.get(ServoImplEx.class, "S1");
-        telemetry.addData("pwm enabled", g.isPwmEnabled());
-        telemetry.addData("pulse range us", g.getPwmRange().usPulseLower + " - " + g.getPwmRange().usPulseUpper);
-        telemetry.update();
-
         DcMotor intake = hardwareMap.get(DcMotor.class, "intake");
         DcMotor transfer = hardwareMap.get(DcMotor.class, "transfer");
         Servo PollenGate = hardwareMap.get(Servo.class, "S1");
@@ -100,6 +95,7 @@ public class PedoAuto extends LinearOpMode {
         schedule(thereAndBack);
         Boolean firstloop = false;
         PollenGate.setPosition(.3);
+        NectorGate.setPosition(.3);
         while (opModeIsActive()){
 
             double turretangle = AimerMath(localizer);
