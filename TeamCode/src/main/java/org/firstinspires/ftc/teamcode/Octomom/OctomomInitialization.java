@@ -1,0 +1,23 @@
+//Crosby
+package org.firstinspires.ftc.teamcode.Octomom;
+import static com.qualcomm.hardware.digitalchickenlabs.OctoQuad.EncoderDirection.FORWARD;
+
+import com.qualcomm.hardware.digitalchickenlabs.OctoQuad;
+
+public class OctomomInitialization {
+    public static void  OctomomInitializations(OctoQuad oq) {
+
+
+        oq.setLocalizerPortX(0);
+        oq.setLocalizerPortY(1);
+        oq.setSingleEncoderDirection(0, OctoQuad.EncoderDirection.FORWARD);
+        oq.setSingleEncoderDirection(1, OctoQuad.EncoderDirection.FORWARD);
+        oq.setLocalizerCountsPerMM_X(19.894F);
+        oq.setLocalizerCountsPerMM_Y(19.894F);
+        oq.setLocalizerImuHeadingScalar(1.0087F);
+        oq.setLocalizerTcpOffsetMM_X(0);
+        oq.setLocalizerTcpOffsetMM_Y(-180f);
+
+        oq.resetLocalizerAndCalibrateIMU();
+    }
+}
