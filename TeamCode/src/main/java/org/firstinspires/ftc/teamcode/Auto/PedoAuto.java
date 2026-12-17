@@ -43,11 +43,6 @@ public class PedoAuto extends LinearOpMode {
         DcMotorEx Launcher = hardwareMap.get(DcMotorEx.class, "Launcher");
         Launcher.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER,new PIDFCoefficients(p,0,0,13 ));
 
-        ServoImplEx g = hardwareMap.get(ServoImplEx.class, "S1");
-        telemetry.addData("pwm enabled", g.isPwmEnabled());
-        telemetry.addData("pulse range us", g.getPwmRange().usPulseLower + " - " + g.getPwmRange().usPulseUpper);
-        telemetry.update();
-
         DcMotor intake = hardwareMap.get(DcMotor.class, "intake");
         DcMotor transfer = hardwareMap.get(DcMotor.class, "transfer");
         Servo PollenGate = hardwareMap.get(Servo.class, "S1");
@@ -73,10 +68,10 @@ public class PedoAuto extends LinearOpMode {
 
         Pose start = p.of(0,0,0);
         Pose pickup = p.of(54,0,0);
-        Pose park = p.of(54,96,0);
-        Pose anchor1 = p.of(10,10,0);
+        Pose park = p.of(54,-96,0);
+        Pose anchor1 = p.of(20,-10,0);
 
-        Path intakemove = line(start, pickup).linear(start,pickup);
+        Path intakemove = line(start, pickup).linear(start,pickup).with(Constants.foresightConfig.maxPathSpeed.at(.4));
         Path refiremove = line(pickup, start).linear(pickup, start);
         Path parkmove = curve(start,anchor1,park).linear(start,park);
 
@@ -98,6 +93,9 @@ public class PedoAuto extends LinearOpMode {
         telemetry.update();
         waitForStart();
         schedule(thereAndBack);
+        Boolean firstloop = false;
+        PollenGate.setPosition(.3);
+        NectorGate.setPosition(.3);
         while (opModeIsActive()){
 
             double turretangle = AimerMath(localizer);
@@ -105,6 +103,7 @@ public class PedoAuto extends LinearOpMode {
             NectorTurret.setPosition(turretangle);
             double launchPower = firepowermultiplier*distane+firepoweradd;
             Launcher.setVelocity(launchPower);
+
             follower.update();
             Scheduler.execute();
             oq.readLocalizerData();

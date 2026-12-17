@@ -29,7 +29,7 @@ public class PushAuto extends LinearOpMode {
         FL.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         FR.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         FL.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-        OctoQuad oq =  hardwareMap.get(OctoQuad.class, "OctoQuadFWv3");
+        OctoQuad oq =  hardwareMap.get(OctoQuad.class, "OQ");
         OctoQuad.LocalizerDataBlock localizer;
         localizer = new OctoQuad.LocalizerDataBlock();
         OctomomInitializations(oq);
