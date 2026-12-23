@@ -192,7 +192,7 @@ public class TeleOp extends LinearOpMode {
       telemetry.addData("turretPosition", turretangle + turretAimOffset);
       telemetry.addData("motorP",Launcher.getPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER));
       telemetry.addData("dashP",ppp);
-      telemetry.addData("dashP",f);
+      telemetry.addData("dashF",f);
       /*if(pidfTelemetry) {
         //telemetry.setAutoClear(false);
         if (launchPower < 2100 && launchPower > 2050) telemetry.addLine("---------------------8");
