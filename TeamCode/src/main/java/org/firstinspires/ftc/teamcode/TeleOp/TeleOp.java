@@ -142,10 +142,10 @@ public class TeleOp extends LinearOpMode {
         ppp += gamepad1.dpadRightWasPressed() ? 1 : 0;
         ppp -= gamepad1.dpadLeftWasPressed() ? 1 : 0;
       } else if (gamepad1.b) {
-        f += gamepad1.dpadUpWasPressed() ? 10 : 0;
-        f -= gamepad1.dpadDownWasPressed() ? 10 : 0;
-        f += gamepad1.dpadRightWasPressed() ? 1 : 0;
-        f -= gamepad1.dpadLeftWasPressed() ? 1 : 0;
+        f += gamepad1.dpadUpWasPressed() ? 1 : 0;
+        f -= gamepad1.dpadDownWasPressed() ? 1 : 0;
+        f += gamepad1.dpadRightWasPressed() ? .1 : 0;
+        f -= gamepad1.dpadLeftWasPressed() ? .1 : 0;
       }
 
       launcherVelocityoffset += gamepad2.dpadUpWasPressed() ? 10 : 0;
