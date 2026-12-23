@@ -42,17 +42,14 @@ public class TeleOp extends LinearOpMode {
   public double transferpower = 0;
   public static Boolean red;
   public static ElapsedTime timer = new ElapsedTime();
-  public static double p = 250;
+  public static double ppp = 250;
   public static double firepoweradd = 1806.75676;
   public static double firepowermultiplier = 0.108108;
 
 
   @Override
   public void runOpMode(){
-    telemetry = new MultipleTelemetry(
-            telemetry,
-            FtcDashboard.getInstance().getTelemetry()
-    );
+    telemetry = new MultipleTelemetry(telemetry, FtcDashboard.getInstance().getTelemetry());
     //setting motors up
     DcMotorEx Launcher = hardwareMap.get(DcMotorEx.class, "Launcher");
     Launcher.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
@@ -96,15 +93,10 @@ public class TeleOp extends LinearOpMode {
     telemetry.addData("red",red);
     telemetry.update();
     waitForStart();
-    double lastP = Double.NaN;
     while (opModeIsActive()) {
-      Launcher.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(p, 0, 0, 13));
 
+      Launcher.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(ppp, 0, 0, 13));
 
-      if (Double.compare(p, lastP) != 0) {
-      Launcher.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(p, 0, 0, 13));
-      lastP = p;
-      }
       double slowmode = gamepad1.left_trigger_pressed ? .25 : 1;
       boolean fireinthehole = gamepad1.right_trigger_pressed;
       oq.readLocalizerData(localizer);
@@ -186,7 +178,7 @@ public class TeleOp extends LinearOpMode {
       telemetry.addData("firing", fireinthehole);
       telemetry.addData("turretPosition", turretangle + turretAimOffset);
       telemetry.addData("motorP",Launcher.getPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER));
-      telemetry.addData("dashP",p);
+      telemetry.addData("dashP",ppp);
       /*if(pidfTelemetry) {
         //telemetry.setAutoClear(false);
         if (launchPower < 2100 && launchPower > 2050) telemetry.addLine("---------------------8");
