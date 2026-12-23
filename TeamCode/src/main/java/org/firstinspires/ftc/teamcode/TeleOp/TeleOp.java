@@ -43,7 +43,7 @@ public class TeleOp extends LinearOpMode {
   public static Boolean red;
   public static ElapsedTime timer = new ElapsedTime();
   public static double ppp = 250;
-  public static double f = 250;
+  public static double f = 12.25;
   public static double firepoweradd = 1806.75676;
   public static double firepowermultiplier = 0.108108;
 
