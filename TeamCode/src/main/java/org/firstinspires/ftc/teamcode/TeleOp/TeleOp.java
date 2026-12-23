@@ -167,10 +167,12 @@ public class TeleOp extends LinearOpMode {
       if(gamepad1.right_bumper) intakepower = 1;
       else if(gamepad1.left_bumper) intakepower = -.5;
       else intakepower = 0;
+      //MAXHERHERJHERHERHEHHRHERHHERHHEHRHEHRH
       if(fireinthehole){
         intakepower = 1;
         transferpower = 1;
       }else transferpower = 0;
+      //MAXHERHERJHERHERHEHHRHERHHERHHEHRHEHRH
       intake.setPower(intakepower);
       transfer.setPower(-transferpower);
 
