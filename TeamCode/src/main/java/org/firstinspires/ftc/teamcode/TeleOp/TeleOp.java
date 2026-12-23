@@ -96,17 +96,14 @@ public class TeleOp extends LinearOpMode {
     telemetry.addData("red",red);
     telemetry.update();
     waitForStart();
+    double lastP = Double.NaN;
     while (opModeIsActive()) {
       Launcher.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(p, 0, 0, 13));
 
-      double lastP = Double.NaN;
 
-      while (opModeIsActive()) {
-
-        if (Double.compare(p, lastP) != 0) {
-          Launcher.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(p, 0, 0, 13));
-          lastP = p;
-        }
+      if (Double.compare(p, lastP) != 0) {
+      Launcher.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(p, 0, 0, 13));
+      lastP = p;
       }
       double slowmode = gamepad1.left_trigger_pressed ? .25 : 1;
       boolean fireinthehole = gamepad1.right_trigger_pressed;
