@@ -74,11 +74,16 @@ public class PedoAuto2 extends LinearOpMode {
         Path shootIntake = line(start, pickup).linear(start,pickup).with(Constants.foresightConfig.maxPathSpeed.at(.4));
         Path intakeShoot = line(pickup, start).linear(pickup, start);
         Path parkmove = curve(start,anchor1,park).linear(start,park);
-        /*
+        Path shootFlower1;
+        Path shoot2Flower1;
+        Path shoot2Flower2;
+        Path flower2Shoot2;/*
+
         Command shootToIntake = parallel(command.intakeBalls(),follow(follower, shootIntake));
         Command shootToFlower1 = parallel(command.deflower(),follow(follower, shootFlower1));
         Command shoot2ToFlower2 = parallel(command.deflower(),follow(follower, shoot2Flower2));
         Command shoot2ToFlower1 = parallel(command.deflower(),follow(follower, shoot2Flower1));
+        Command flower2ToShoot2 = follow(follower, )
         Command fire = command.shootBalls();
         Command intakeToShoot = follow(follower,intakeShoot);
         Command intakeToShoot2 = follow(follower,);

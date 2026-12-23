@@ -97,10 +97,16 @@ public class TeleOp extends LinearOpMode {
     telemetry.update();
     waitForStart();
     while (opModeIsActive()) {
-      if(gamepad1.b) {
-        Launcher.resetDeviceConfigurationForOpMode();
-        Launcher.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        Launcher.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(p, 0, 0, 13));
+      Launcher.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(p, 0, 0, 13));
+
+      double lastP = Double.NaN;
+
+      while (opModeIsActive()) {
+
+        if (Double.compare(p, lastP) != 0) {
+          Launcher.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(p, 0, 0, 13));
+          lastP = p;
+        }
       }
       double slowmode = gamepad1.left_trigger_pressed ? .25 : 1;
       boolean fireinthehole = gamepad1.right_trigger_pressed;
@@ -183,7 +189,7 @@ public class TeleOp extends LinearOpMode {
       telemetry.addData("firing", fireinthehole);
       telemetry.addData("turretPosition", turretangle + turretAimOffset);
       telemetry.addData("motorP",Launcher.getPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER));
-
+      telemetry.addData("dashP",p);
       /*if(pidfTelemetry) {
         //telemetry.setAutoClear(false);
         if (launchPower < 2100 && launchPower > 2050) telemetry.addLine("---------------------8");

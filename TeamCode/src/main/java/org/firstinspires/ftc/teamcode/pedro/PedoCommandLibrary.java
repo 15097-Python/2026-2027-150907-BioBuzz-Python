@@ -106,7 +106,7 @@ public class PedoCommandLibrary {
                     intake.setPower(0);
                 });
     }
-    public Command turretAngle() {
+    public Command tipCheck() {
         return Command.build()
                 .setStart(() -> {
                     intake.setPower(1);
