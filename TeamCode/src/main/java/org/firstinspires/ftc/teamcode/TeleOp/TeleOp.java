@@ -55,6 +55,7 @@ public class TeleOp extends LinearOpMode {
     );
     //setting motors up
     DcMotorEx Launcher = hardwareMap.get(DcMotorEx.class, "Launcher");
+    Launcher.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
     DcMotor intake = hardwareMap.get(DcMotor.class, "intake");
     DcMotor transfer = hardwareMap.get(DcMotor.class, "transfer");
     Servo PollenGate = hardwareMap.get(Servo.class, "S1");
@@ -97,6 +98,8 @@ public class TeleOp extends LinearOpMode {
     waitForStart();
     while (opModeIsActive()) {
       if(gamepad1.b) {
+        Launcher.resetDeviceConfigurationForOpMode();
+        Launcher.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         Launcher.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(p, 0, 0, 13));
       }
       double slowmode = gamepad1.left_trigger_pressed ? .25 : 1;
