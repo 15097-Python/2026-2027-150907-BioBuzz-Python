@@ -43,6 +43,7 @@ public class TeleOp extends LinearOpMode {
   public static Boolean red;
   public static ElapsedTime timer = new ElapsedTime();
   public static double ppp = 250;
+  public static double f = 250;
   public static double firepoweradd = 1806.75676;
   public static double firepowermultiplier = 0.108108;
 
@@ -95,7 +96,7 @@ public class TeleOp extends LinearOpMode {
     waitForStart();
     while (opModeIsActive()) {
 
-      Launcher.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(ppp, 0, 0, 13));
+      Launcher.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(ppp, 0, 0, f));
 
       double slowmode = gamepad1.left_trigger_pressed ? .25 : 1;
       boolean fireinthehole = gamepad1.right_trigger_pressed;
@@ -135,10 +136,17 @@ public class TeleOp extends LinearOpMode {
       FR.setVelocity(FRmotorpower*motorMaxVelocity);
       FL.setVelocity(FLmotorpower*motorMaxVelocity);
 
-      ppp += gamepad1.dpadUpWasPressed() ? 10 : 0;
-      ppp -= gamepad1.dpadDownWasPressed() ? 10 : 0;
-      ppp += gamepad1.dpadRightWasPressed() ? 1 : 0;
-      ppp -= gamepad1.dpadLeftWasPressed() ? 1 : 0;
+      if(gamepad1.x) {
+        ppp += gamepad1.dpadUpWasPressed() ? 10 : 0;
+        ppp -= gamepad1.dpadDownWasPressed() ? 10 : 0;
+        ppp += gamepad1.dpadRightWasPressed() ? 1 : 0;
+        ppp -= gamepad1.dpadLeftWasPressed() ? 1 : 0;
+      } else if (gamepad1.b) {
+        f += gamepad1.dpadUpWasPressed() ? 10 : 0;
+        f -= gamepad1.dpadDownWasPressed() ? 10 : 0;
+        f += gamepad1.dpadRightWasPressed() ? 1 : 0;
+        f -= gamepad1.dpadLeftWasPressed() ? 1 : 0;
+      }
 
       launcherVelocityoffset += gamepad2.dpadUpWasPressed() ? 10 : 0;
       launcherVelocityoffset -= gamepad2.dpadDownWasPressed() ? 10 : 0;
@@ -184,6 +192,7 @@ public class TeleOp extends LinearOpMode {
       telemetry.addData("turretPosition", turretangle + turretAimOffset);
       telemetry.addData("motorP",Launcher.getPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER));
       telemetry.addData("dashP",ppp);
+      telemetry.addData("dashP",f);
       /*if(pidfTelemetry) {
         //telemetry.setAutoClear(false);
         if (launchPower < 2100 && launchPower > 2050) telemetry.addLine("---------------------8");

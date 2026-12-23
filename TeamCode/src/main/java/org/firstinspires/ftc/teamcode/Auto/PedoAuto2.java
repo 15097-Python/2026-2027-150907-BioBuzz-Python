@@ -69,21 +69,27 @@ public class PedoAuto2 extends LinearOpMode {
         Pose start = p.of(0,0,0);
         Pose pickup = p.of(54,0,0);
         Pose park = p.of(54,-96,0);
+        Pose flower1 = p.of(99999,99999,9999);
+        Pose flower2 = p.of(99999,9999,9999);
+        Pose fire2 = p.of(999999,99999,99999);
         Pose anchor1 = p.of(20,-10,0);
+        Pose anchor2 = p.of(20,-10,0);
 
-        Path shootIntake = line(start, pickup).linear(start,pickup).with(Constants.foresightConfig.maxPathSpeed.at(.4));
+        Path shootIntake = line(start, pickup).linear(start,pickup).with(Constants.foresightConfig.maxPathSpeed.at(.4),Constants.foresightConfig.timeoutConstraint.at(3.1));
         Path intakeShoot = line(pickup, start).linear(pickup, start);
         Path parkmove = curve(start,anchor1,park).linear(start,park);
         Path shootFlower1;
         Path shoot2Flower1;
         Path shoot2Flower2;
-        Path flower2Shoot2;/*
+        Path flower1Shoot2;
+        Path flower2Shoot2 = curve(flower2,anchor2,fire2).linear(flower2,fire2);/*
 
         Command shootToIntake = parallel(command.intakeBalls(),follow(follower, shootIntake));
         Command shootToFlower1 = parallel(command.deflower(),follow(follower, shootFlower1));
         Command shoot2ToFlower2 = parallel(command.deflower(),follow(follower, shoot2Flower2));
         Command shoot2ToFlower1 = parallel(command.deflower(),follow(follower, shoot2Flower1));
-        Command flower2ToShoot2 = follow(follower, )
+        Command flower1ToShoot2 = follow(follower,flower1Shoot2);
+        Command flower2ToShoot2 = follow(follower,flower2Shoot2);
         Command fire = command.shootBalls();
         Command intakeToShoot = follow(follower,intakeShoot);
         Command intakeToShoot2 = follow(follower,);
