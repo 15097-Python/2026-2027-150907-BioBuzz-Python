@@ -12,7 +12,7 @@ import static org.firstinspires.ftc.teamcode.Publiouos.Variables.robotMMPosX;
 import static org.firstinspires.ftc.teamcode.Publiouos.Variables.robotMMPosY;
 import static org.firstinspires.ftc.teamcode.TeleOp.TeleOp.firepoweradd;
 import static org.firstinspires.ftc.teamcode.TeleOp.TeleOp.firepowermultiplier;
-import static org.firstinspires.ftc.teamcode.TeleOp.TeleOp.p;
+import static org.firstinspires.ftc.teamcode.TeleOp.TeleOp.*;
 import static org.firstinspires.ftc.teamcode.Turrets.B29Math.AimerMath;
 import static org.firstinspires.ftc.teamcode.Turrets.B29Math.distane;
 
@@ -41,7 +41,7 @@ public class PedoAuto2 extends LinearOpMode {
     @Override
     public void runOpMode() throws InterruptedException {
         DcMotorEx Launcher = hardwareMap.get(DcMotorEx.class, "Launcher");
-        Launcher.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER,new PIDFCoefficients(p,0,0,13 ));
+        Launcher.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER,new PIDFCoefficients(ppp,0,0,13 ));
 
         DcMotor intake = hardwareMap.get(DcMotor.class, "intake");
         DcMotor transfer = hardwareMap.get(DcMotor.class, "transfer");
