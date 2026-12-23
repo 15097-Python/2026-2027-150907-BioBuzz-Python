@@ -87,7 +87,7 @@ public class PedoCommandLibrary {
                     intake.setPower(0);
                 });
     }
-    public Command launchPower() {
+    public Command deflower() {
         return Command.build()
                 .setStart(() -> {
                     intake.setPower(1);

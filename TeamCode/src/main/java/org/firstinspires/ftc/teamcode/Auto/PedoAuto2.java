@@ -74,7 +74,7 @@ public class PedoAuto2 extends LinearOpMode {
         Path shootIntake = line(start, pickup).linear(start,pickup).with(Constants.foresightConfig.maxPathSpeed.at(.4));
         Path intakeShoot = line(pickup, start).linear(pickup, start);
         Path parkmove = curve(start,anchor1,park).linear(start,park);
-/*
+        /*
         Command shootToIntake = parallel(command.intakeBalls(),follow(follower, shootIntake));
         Command shootToFlower1 = parallel(command.deflower(),follow(follower, shootFlower1));
         Command shoot2ToFlower2 = parallel(command.deflower(),follow(follower, shoot2Flower2));
@@ -121,7 +121,7 @@ public class PedoAuto2 extends LinearOpMode {
         schedule(firstShot);
         Boolean firstloop = false;
         PollenGate.setPosition(.3);
-        NectorGate.setPosition(.3);*/
+        NectorGate.setPosition(.3);//*/
         while (opModeIsActive()){
 
             double turretangle = AimerMath(localizer);

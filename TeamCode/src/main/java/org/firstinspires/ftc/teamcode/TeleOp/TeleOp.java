@@ -9,6 +9,8 @@ import static org.firstinspires.ftc.teamcode.Turrets.B29Math.AimerMath;
 import static org.firstinspires.ftc.teamcode.Turrets.B29Math.distane;
 import static org.firstinspires.ftc.teamcode.Publiouos.Variables.*;
 
+import com.acmerobotics.dashboard.FtcDashboard;
+import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
 import com.acmerobotics.dashboard.config.Config;
 import com.qualcomm.hardware.digitalchickenlabs.OctoQuad;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
@@ -47,6 +49,10 @@ public class TeleOp extends LinearOpMode {
 
   @Override
   public void runOpMode(){
+    telemetry = new MultipleTelemetry(
+            telemetry,
+            FtcDashboard.getInstance().getTelemetry()
+    );
     //setting motors up
     DcMotorEx Launcher = hardwareMap.get(DcMotorEx.class, "Launcher");
     DcMotor intake = hardwareMap.get(DcMotor.class, "intake");
@@ -63,7 +69,6 @@ public class TeleOp extends LinearOpMode {
     OctoQuad oq =  hardwareMap.get(OctoQuad.class, "OQ");
     OctoQuad.LocalizerDataBlock localizer;
     localizer = new OctoQuad.LocalizerDataBlock();
-    Launcher.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER,new PIDFCoefficients(250,0,0,13 ));
 
     FL.setDirection(DcMotor.Direction.REVERSE);
     BL.setDirection(DcMotor.Direction.REVERSE);
@@ -91,6 +96,9 @@ public class TeleOp extends LinearOpMode {
     telemetry.update();
     waitForStart();
     while (opModeIsActive()) {
+      if(gamepad1.b) {
+        Launcher.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(p, 0, 0, 13));
+      }
       double slowmode = gamepad1.left_trigger_pressed ? .25 : 1;
       boolean fireinthehole = gamepad1.right_trigger_pressed;
       oq.readLocalizerData(localizer);
@@ -154,27 +162,27 @@ public class TeleOp extends LinearOpMode {
       }else transferpower = 0;
       intake.setPower(intakepower);
       transfer.setPower(-transferpower);
-      if(normalTelemetry) {
-        telemetry.addData("x", localizer.posX_mm);
-        telemetry.addData("y", localizer.posY_mm);
-        telemetry.addData("BRmotorpower", BRmotorpower);
-        telemetry.addData("BLmotorpower", BLmotorpower);
-        telemetry.addData("FRmotorpower", FRmotorpower);
-        telemetry.addData("FLmotorpower", FLmotorpower);
-        telemetry.addData("robotheading", robotHeadingR);
-        telemetry.addData("BRmotorspeed", BR.getVelocity());
-        telemetry.addData("BLmotorspeed", BL.getVelocity());
-        telemetry.addData("FRmotorspeed", FR.getVelocity());
-        telemetry.addData("FLmotorspeed", FL.getVelocity());
-        telemetry.addData("distance", distane);
-        telemetry.addData("LauncherTargetVelocity", launcherVelocityoffset + launchPower);
-        telemetry.addData("LauncherRealVelocity", Launcher.getVelocity());
-        telemetry.addData("firing", fireinthehole);
-        telemetry.addData("turretPosition", turretangle + turretAimOffset);
-      }
-      if(pidfTelemetry) {
-        telemetry.setAutoClear(false);
 
+      telemetry.addData("x", localizer.posX_mm);
+      telemetry.addData("y", localizer.posY_mm);
+      telemetry.addData("BRmotorpower", BRmotorpower);
+      telemetry.addData("BLmotorpower", BLmotorpower);
+      telemetry.addData("FRmotorpower", FRmotorpower);
+      telemetry.addData("FLmotorpower", FLmotorpower);
+      telemetry.addData("robotheading", robotHeadingR);
+      telemetry.addData("BRmotorspeed", BR.getVelocity());
+      telemetry.addData("BLmotorspeed", BL.getVelocity());
+      telemetry.addData("FRmotorspeed", FR.getVelocity());
+      telemetry.addData("FLmotorspeed", FL.getVelocity());
+      telemetry.addData("distance", distane);
+      telemetry.addData("LauncherTargetVelocity", launcherVelocityoffset + launchPower);
+      telemetry.addData("LauncherRealVelocity", Launcher.getVelocity());
+      telemetry.addData("firing", fireinthehole);
+      telemetry.addData("turretPosition", turretangle + turretAimOffset);
+      telemetry.addData("motorP",Launcher.getPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER));
+
+      /*if(pidfTelemetry) {
+        //telemetry.setAutoClear(false);
         if (launchPower < 2100 && launchPower > 2050) telemetry.addLine("---------------------8");
         else if (launchPower < 2050 && launchPower > 2000)
           telemetry.addLine("--------------------8-");
@@ -214,9 +222,9 @@ public class TeleOp extends LinearOpMode {
           telemetry.addLine("---8------------------");
         else if (launchPower < 1150 && launchPower > 1100)
           telemetry.addLine("--8-------------------");
-      }
-      if(normalTelemetry || pidfTelemetry) telemetry.update();
-
+      }*/
+      telemetry.update();
+      if(gamepad1.left_trigger_pressed)telemetry.clear();
     }
   }
 }
