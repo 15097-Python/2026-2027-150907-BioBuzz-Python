@@ -135,6 +135,11 @@ public class TeleOp extends LinearOpMode {
       FR.setVelocity(FRmotorpower*motorMaxVelocity);
       FL.setVelocity(FLmotorpower*motorMaxVelocity);
 
+      ppp += gamepad1.dpadUpWasPressed() ? 10 : 0;
+      ppp -= gamepad1.dpadDownWasPressed() ? 10 : 0;
+      ppp += gamepad1.dpadRightWasPressed() ? 1 : 0;
+      ppp -= gamepad1.dpadLeftWasPressed() ? 1 : 0;
+
       launcherVelocityoffset += gamepad2.dpadUpWasPressed() ? 10 : 0;
       launcherVelocityoffset -= gamepad2.dpadDownWasPressed() ? 10 : 0;
       double launchPower = firepowermultiplier*distane+firepoweradd;
